@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Skip & Timer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="title">
+          <span class="icon">⚡</span>
+          Auto Skip & Timer
+        </h1>
+        <div class="version">v1.0.0</div>
+      </div>
+    </header>
+
+    <!-- Auto Skip Section -->
+    <section class="section auto-skip-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="section-icon">🎬</span>
+          Auto Skip Settings
+        </h2>
+      </div>
+      
+      <div class="setting-group">
+        <div class="setting-row main-toggle">
+          <label class="switch">
+            <input type="checkbox" id="autoSkipEnabled">
+            <span class="slider"></span>
+          </label>
+          <div class="setting-label">
+            <span class="label-text">Enable Auto Skip</span>
+            <span class="label-description">Automatically skip to next video when current one ends</span>
+          </div>
+        </div>
+        
+        <div class="setting-row">
+          <label for="skipDelay" class="input-label">Skip Delay:</label>
+          <div class="input-group">
+            <input type="range" id="skipDelay" min="0" max="10" step="0.5" value="2">
+            <span id="skipDelayValue" class="value-display">2.0s</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform Settings -->
+      <div class="subsection" id="platformSettings">
+        <h3 class="subsection-title">Platforms</h3>
+        <div class="platform-grid">
+          <div class="platform-card">
+            <div class="platform-icon">📺</div>
+            <div class="platform-info">
+              <div class="platform-name">YouTube Shorts</div>
+              <label class="checkbox-wrapper">
+                <input type="checkbox" id="youtubeEnabled">
+                <span class="checkmark"></span>
+              </label>
+            </div>
+          </div>
+          
+          <div class="platform-card">
+            <div class="platform-icon">📱</div>
+            <div class="platform-info">
+              <div class="platform-name">Instagram Reels</div>
+              <label class="checkbox-wrapper">
+                <input type="checkbox" id="instagramEnabled">
+                <span class="checkmark"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab Timer Section -->
+    <section class="section timer-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="section-icon">⏰</span>
+          Tab Timer
+        </h2>
+      </div>
+      
+      <div class="setting-group">
+        <div class="setting-row main-toggle">
+          <label class="switch">
+            <input type="checkbox" id="timerEnabled">
+            <span class="slider"></span>
+          </label>
+          <div class="setting-label">
+            <span class="label-text">Enable Tab Timer</span>
+            <span class="label-description">Automatically close tab after specified time</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timer Controls -->
+      <div class="timer-controls" id="timerControls">
+        <div class="setting-row">
+          <label for="timerDuration" class="input-label">Duration:</label>
+          <div class="input-group">
+            <input type="number" id="timerDuration" min="1" max="240" value="30" class="number-input">
+            <span class="unit">minutes</span>
+          </div>
+        </div>
+        
+        <div class="timer-buttons">
+          <button id="startTimer" class="btn btn-primary">
+            <span class="btn-icon">▶️</span>
+            Start Timer
+          </button>
+          <button id="stopTimer" class="btn btn-secondary" style="display: none;">
+            <span class="btn-icon">⏹️</span>
+            Stop Timer
+          </button>
+        </div>
+        
+        <div id="timerStatus" class="timer-status"></div>
+      </div>
+    </section>
+
+    <!-- Current Tab Info -->
+    <section class="section tab-info-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="section-icon">📄</span>
+          Current Tab
+        </h2>
+      </div>
+      
+      <div class="tab-info" id="tabInfo">
+        <div class="tab-url" id="tabUrl">Loading...</div>
+        <div class="tab-status" id="tabStatus">Checking compatibility...</div>
+      </div>
+    </section>
+
+    <!-- Debug Section (hidden by default) -->
+    <section class="section debug-section" id="debugSection" style="display: none;">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="section-icon">🐛</span>
+          Debug
+        </h2>
+      </div>
+      
+      <div class="setting-group">
+        <div class="setting-row">
+          <label class="switch">
+            <input type="checkbox" id="debugEnabled">
+            <span class="slider"></span>
+          </label>
+          <div class="setting-label">
+            <span class="label-text">Debug Mode</span>
+            <span class="label-description">Enable console logging</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="debug-info">
+        <button id="clearStorageBtn" class="btn btn-danger">Clear All Data</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-buttons">
+        <button id="saveSettings" class="btn btn-success">
+          <span class="btn-icon">💾</span>
+          Save Settings
+        </button>
+        <button id="resetSettings" class="btn btn-outline">
+          <span class="btn-icon">🔄</span>
+          Reset
+        </button>
+      </div>
+      
+      <div class="footer-links">
+        <button id="toggleDebug" class="link-btn">Debug</button>
+        <span class="separator">•</span>
+        <a href="https://github.com/your-repo" target="_blank" class="link-btn">Help</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
